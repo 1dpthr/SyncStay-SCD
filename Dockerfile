@@ -1,5 +1,5 @@
-# SCD Web App — Spring Boot JAR in OpenJDK 17 (no database container)
-FROM eclipse-temurin:17-jre-alpine
+# SCD Web App — Spring Boot JAR in OpenJDK 21 (no database container)
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 # Build on host: mvn clean package -DskipTests
