@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>spring-boot:run</goal>
+        </goals>
+        <properties>
+            <run.jvmArguments>-Dfile.encoding=UTF-8 -Dsyncstay.openBrowser=true</run.jvmArguments>
+            <spring-boot.run.mainClass>com.mycompany.pbl.SyncStayApplication</spring-boot.run.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>debug</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>spring-boot:run</goal>
+        </goals>
+        <properties>
+            <run.jvmArguments>-Dfile.encoding=UTF-8 -Dsyncstay.openBrowser=true -agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</run.jvmArguments>
+            <spring-boot.run.mainClass>com.mycompany.pbl.SyncStayApplication</spring-boot.run.mainClass>
+            <jpda.listen>true</jpda.listen>
+        </properties>
+    </action>
+    <action>
+        <actionName>profile</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>spring-boot:run</goal>
+        </goals>
+        <properties>
+            <run.jvmArguments>-Dfile.encoding=UTF-8</run.jvmArguments>
+            <spring-boot.run.mainClass>com.mycompany.pbl.SyncStayApplication</spring-boot.run.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>CUSTOM-test-coverage</actionName>
+        <displayName>Test with Coverage</displayName>
+        <goals>
+            <goal>clean</goal>
+            <goal>verify</goal>
+        </goals>
+    </action>
+</actions>

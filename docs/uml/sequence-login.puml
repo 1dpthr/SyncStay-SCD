@@ -1,0 +1,17 @@
+@startuml SyncStay_Login_Sequence
+actor User
+participant "AuthController" as C
+participant "AppStateService" as S
+participant "StudentRepository" as R
+database "data/*.txt" as F
+
+User -> C: POST /login (email, password)
+C -> S: login(email, password)
+S -> R: findByEmail / validate
+R -> F: read students.txt / admins.txt
+F --> R: records
+R --> S: Student / Admin
+S --> C: SessionUser
+C -> C: session.setAttribute(user)
+C --> User: redirect dashboard
+@enduml

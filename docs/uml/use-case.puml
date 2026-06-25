@@ -1,0 +1,38 @@
+@startuml SyncStay_UseCase
+left to right direction
+actor Owner
+actor Admin
+actor Student
+
+rectangle "SyncStay Hostel System" {
+  usecase "Login / Logout" as UC1
+  usecase "Manage Hostels (CRUD)" as UC2
+  usecase "Approve Admin Assignment" as UC3
+  usecase "Request Hostel from Owner" as UC4
+  usecase "Approve Student Join" as UC5
+  usecase "Assign Room" as UC6
+  usecase "Remove Student from Hostel" as UC7
+  usecase "Verify Payment" as UC8
+  usecase "Complete Profile" as UC9
+  usecase "Request Hostel Join" as UC10
+  usecase "Roommate Matching" as UC11
+  usecase "Skill Sharing" as UC12
+  usecase "Pay Hostel Fee" as UC13
+}
+
+Owner --> UC1
+Owner --> UC2
+Owner --> UC3
+Admin --> UC1
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+Student --> UC1
+Student --> UC9
+Student --> UC10
+Student --> UC11
+Student --> UC12
+Student --> UC13
+@enduml

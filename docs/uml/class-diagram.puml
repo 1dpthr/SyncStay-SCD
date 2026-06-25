@@ -1,0 +1,57 @@
+@startuml SyncStay_Class
+skinparam packageStyle rectangle
+
+package "View (Thymeleaf)" {
+  class "templates/*.html" as View
+}
+
+package "Controller" {
+  class AuthController
+  class StudentController
+  class AdminController
+  class OwnerController
+}
+
+package "Service" {
+  class AppStateService
+  class AuthService
+  class HostelJoinService
+}
+
+package "Repository" {
+  interface StudentRepository
+  interface RoomRepository
+  interface BuildingRepository
+  class FileStudentRepository
+  class FileRoomRepository
+  class FileBuildingRepository
+}
+
+package "Model" {
+  class Student
+  class Room
+  class Building
+  class HostelJoinRequest
+  class SessionUser
+}
+
+package "Utility" {
+  class HostelUtils
+  class ValidationUtil
+  class LocalDataStore
+}
+
+View --> AuthController
+View --> StudentController
+View --> AdminController
+AuthController --> AppStateService
+StudentController --> AppStateService
+AdminController --> AppStateService
+AppStateService --> AuthService
+AppStateService --> HostelJoinService
+AppStateService --> StudentRepository
+FileStudentRepository ..|> StudentRepository
+FileStudentRepository --> LocalDataStore
+AppStateService --> Student
+AppStateService --> Room
+@enduml

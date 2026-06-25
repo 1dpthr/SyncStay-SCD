@@ -1,0 +1,22 @@
+@startuml SyncStay_AssignRoom_Activity
+start
+:Admin opens Rooms page;
+if (Hostel assigned?) then (yes)
+  if (Student join BOOKED?) then (yes)
+    if (Room available?) then (yes)
+      :Select student from dropdown;
+      :POST assign-room;
+      :AppStateService.assignRoom();
+      :Save rooms.txt & students.txt;
+      :Notify student;
+    else (no)
+      :Show "room full";
+    endif
+  else (no)
+    :Show "approve join first";
+  endif
+else (no)
+  :Redirect to hostel request;
+endif
+stop
+@enduml
